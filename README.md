@@ -14,20 +14,22 @@ Two full-stack products I'm building on my own with **Next.js, React and TypeScr
 
 ## 🔎 KambioMatch
 
-**[kambiomatch.com](https://kambiomatch.com)** · Oct 2026 – present · Founder & Full-Stack Developer
+[kambiomatch.com](https://kambiomatch.com) · Oct 2026 – present · Founder & Full-Stack Developer
 
-A bilingual (ES/EN) platform that helps people choose a crypto exchange. It compares **22 exchanges across 66 countries** by fees, licences, availability and deposit methods, with geo-aware results and a fee calculator.
+A bilingual (ES/EN) platform that helps people choose a crypto exchange. It compares **23 exchanges across 66 countries** by fees, licences, availability and deposit methods, with country-aware results, a fee calculator and an exchange finder. Every data point links to its official source and verification date.
 
-**Stack:** `Next.js 16` `React 19` `TypeScript` `Tailwind CSS` `PostgreSQL (Supabase)` `Prisma` `Vitest` `Playwright` `Vercel`
+**Stack:** `Next.js 16` `React 19` `TypeScript` `Tailwind CSS` `PostgreSQL (Supabase)` `Prisma` `Claude API` `Vitest` `Playwright` `Vercel`
 
 ### Highlights
 
-- **Architecture:** Next.js App Router with Partial Prerendering. 590 SEO-ready static pages, with visitor-specific content streamed through `<Suspense>` and only 8 client components.
+- **Architecture:** Next.js App Router with about **700 statically generated, SEO-optimized pages** (reviews, programmatic comparisons, country, payment-method and alternatives pages) with hreflang and JSON-LD. Visitor-specific UI (country, availability, sign-up buttons) is resolved in the browser after hydration, so serverless CPU stays near zero.
 - **Performance:** Lighthouse mobile scores of **94–100 for Performance** and **100 for Accessibility, Best Practices and SEO** across 9 page templates, with zero layout shift (CLS 0).
+- **AI assistant:** chat built on the **Claude API**, with a lazy-loaded React UI, streamed answers rendered as safe React elements, a knowledge base generated from the database, prompt caching, Turnstile with signed session tokens, rate limiting, user feedback and an automated evaluation suite with adversarial and prompt-injection cases.
+- **AI news pipeline:** RSS ingestion, LLM scoring and summaries with structured outputs (Zod), cross-outlet deduplication, review through a Telegram bot with a veto period and a scheduled publishing queue.
 - **Secure server code:** Server Actions and route handlers with Zod validation, Cloudflare Turnstile, per-IP rate limiting, transactional deduplication with Postgres advisory locks, and idempotent email delivery with retries and a daily cron safety net.
 - **Privacy-friendly analytics:** geo-aware outbound redirect service with hashed IPs, bot filtering and automated data retention.
-- **Tested domain logic:** scoring formula, tiered fee calculator and recommendation engine written as pure TypeScript, covered by **209 unit tests** (Vitest) and **65 end-to-end tests** (Playwright).
-- **Security & automation:** Content Security Policy, row-level security, Dependabot, and a monthly GitHub Actions job that flags outdated data.
+- **Tested domain logic:** scoring formula, tiered fee calculator and recommendation engine written as pure TypeScript, covered by **~400 unit tests** (Vitest) and **87 end-to-end tests** (Playwright).
+- **Security & automation:** Content Security Policy, row-level security, Dependabot, and monthly GitHub Actions jobs that flag stale data and broken source links.
 
 ### Lighthouse (mobile, median of 3 runs per template)
 
@@ -43,7 +45,7 @@ A bilingual (ES/EN) platform that helps people choose a crypto exchange. It comp
 | Methodology | 99 | 0.92 s | 0 |
 | Contact | 97 | 0.97 s | 0 |
 
-Accessibility, Best Practices and SEO: 100 on all 9 templates. *Lab data from a local production build.*
+Accessibility, Best Practices and SEO: 100 on all 9 templates. *Lab data from a local production build (November 2026).*
 
 <!-- Screenshots: add images to a /screenshots folder and uncomment
 ![KambioMatch home](screenshots/kambiomatch-home.png)
